@@ -1,0 +1,51 @@
+{
+  "agents": [
+    {
+      "agent_id": "6998ab3a367af243ce71625c",
+      "name": "DDT Extraction Agent",
+      "node_id": "ddt_extraction_agent",
+      "provider": "Google",
+      "model": "gemini-2.5-pro",
+      "has_knowledge_base": true,
+      "rag_id": "6998ab22e12ce168202f02e5",
+      "rag_name": "ddtcorrispondenzemittentepartnerkozq",
+      "file_output": false,
+      "image_output": false,
+      "voice_output": false
+    },
+    {
+      "agent_id": "6998ab505a9c7fdff31ee63e",
+      "name": "Billing Summary Agent",
+      "node_id": "billing_summary_agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "has_knowledge_base": false,
+      "file_output": true,
+      "image_output": false,
+      "voice_output": false
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "6998ab22e12ce168202f02e5",
+      "rag_name": "ddtcorrispondenzemittentepartnerkozq",
+      "display_name": "DDT Corrispondenze Mittente-Partner",
+      "description": "Tabella di corrispondenza tra mittenti/clienti e partner associati per l'abbinamento automatico dei DDT",
+      "linked_agent_id": "6998ab3a367af243ce71625c",
+      "linked_agent_name": "DDT Extraction Agent"
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "DDT Input", "nodeCategory": "input"},
+      {"id": "ddt_extraction_agent", "type": "Agent", "label": "DDT Extraction Agent", "nodeCategory": "agent"},
+      {"id": "billing_summary_agent", "type": "Agent", "label": "Billing Summary Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Output", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "ddt_extraction_agent"},
+      {"source": "ddt_extraction_agent", "target": "billing_summary_agent"},
+      {"source": "billing_summary_agent", "target": "output_node"}
+    ]
+  }
+}

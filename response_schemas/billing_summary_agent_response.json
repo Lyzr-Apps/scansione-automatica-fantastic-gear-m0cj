@@ -1,0 +1,60 @@
+{
+  "agent_name": "Billing Summary Agent",
+  "agent_id": "6998ab505a9c7fdff31ee63e",
+  "description": "Elabora i dati dei DDT registrati per un periodo e partner selezionati. Calcola il numero di stop secondo la logica aziendale: uno stop per mittente unico per destinazione di consegna. Genera un riepilogo strutturato per la fatturazione.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "periodo": "string",
+    "riepilogo_partner": [
+      {
+        "partner": "string",
+        "dettaglio_mittenti": [
+          {
+            "mittente": "string",
+            "numero_stop": "number",
+            "totale_ddt": "number",
+            "numeri_ddt": [
+              "string"
+            ]
+          }
+        ],
+        "totale_stop_partner": "number",
+        "totale_ddt_partner": "number"
+      }
+    ],
+    "totale_generale_stop": "number",
+    "totale_generale_ddt": "number"
+  },
+  "example_response": {
+    "periodo": "sample string",
+    "riepilogo_partner": [
+      {
+        "partner": "sample string",
+        "dettaglio_mittenti": [
+          {
+            "mittente": "sample string",
+            "numero_stop": 0,
+            "totale_ddt": 0,
+            "numeri_ddt": [
+              "sample string"
+            ]
+          }
+        ],
+        "totale_stop_partner": 0,
+        "totale_ddt_partner": 0
+      }
+    ],
+    "totale_generale_stop": 0,
+    "totale_generale_ddt": 0
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

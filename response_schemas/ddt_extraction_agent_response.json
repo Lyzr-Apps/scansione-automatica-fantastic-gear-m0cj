@@ -1,0 +1,36 @@
+{
+  "agent_name": "DDT Extraction Agent",
+  "agent_id": "6998ab3a367af243ce71625c",
+  "description": "Analizza i file PDF dei DDT scansionati, estrae i campi chiave (mittente, numero DDT, data), e abbina automaticamente ogni mittente al partner corretto consultando la Knowledge Base con la tabella di corrispondenza mittente-partner. Restituisce i dati strutturati in formato tabellare.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "ddt_records": [
+      {
+        "mittente": "string",
+        "numero_ddt": "string",
+        "partner": "string",
+        "stato": "string",
+        "note": "string"
+      }
+    ],
+    "totale_elaborati": "number",
+    "totale_abbinati": "number",
+    "totale_non_abbinati": "number"
+  },
+  "example_response": {
+    "ddt_records": [
+      {
+        "mittente": "sample string",
+        "numero_ddt": "sample string",
+        "partner": "sample string",
+        "stato": "sample string",
+        "note": "sample string"
+      }
+    ],
+    "totale_elaborati": 0,
+    "totale_abbinati": 0,
+    "totale_non_abbinati": 0
+  }
+}
